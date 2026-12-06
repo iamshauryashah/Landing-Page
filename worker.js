@@ -8,7 +8,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname === "/favicon.svg") {
-      return new Response("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"7\" fill=\"#0b1020\"/><path fill=\"#ffd76a\" d=\"M16 4c1.8 7.7 4.3 10.2 12 12-7.7 1.8-10.2 4.3-12 12C14.2 20.3 11.7 17.8 4 16c7.7-1.8 10.2-4.3 12-12Z\"/></svg>", {
+      return new Response("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\">\n  <rect width=\"32\" height=\"32\" rx=\"7\" fill=\"#0b1020\"/>\n  <path fill=\"#ffd76a\" d=\"M16 2C18 10 22 13 30 16C22 18 18 22 16 30C14 22 10 18 2 16C10 13 14 10 16 2Z\"/>\n  <path d=\"M11 15q1.5-2 3 0\" fill=\"none\" stroke=\"#0b1020\" stroke-width=\"1.7\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"19.25\" cy=\"14\" rx=\"1.35\" ry=\"1.8\" fill=\"#0b1020\"/>\n  <path d=\"M12.5 17.7q3.7 1.8 8-.4q-1.1 5-4.1 4.7q-2.8-.3-3.9-4.3Z\" fill=\"#0b1020\"/>\n  <path d=\"M15.2 21q1.6-2 3.2-.3q-1.6 1.8-3.2.3Z\" fill=\"#ff829e\"/>\n</svg>", {
         headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" }
       });
     }
@@ -22,7 +22,7 @@ export default {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any">
   <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Shaurya's Websites — build an empire, lead your soccer team to championship glory, or try something unexpected. Explore games, projects and experiments.">
   <link rel="canonical" href="https://www.shauryaswebsites.com/">
