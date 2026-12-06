@@ -7,6 +7,11 @@ export default {
       url.hostname = "www.shauryaswebsites.com";
       return Response.redirect(url.toString(), 301);
     }
+    if (url.pathname === "/favicon.svg") {
+      return new Response("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" rx=\"7\" fill=\"#0b1020\"/><path fill=\"#ffd76a\" d=\"M16 4c1.8 7.7 4.3 10.2 12 12-7.7 1.8-10.2 4.3-12 12C14.2 20.3 11.7 17.8 4 16c7.7-1.8 10.2-4.3 12-12Z\"/></svg>", {
+        headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" }
+      });
+    }
     if (url.pathname === "/robots.txt") {
       return new Response("User-agent: *\nAllow: /\nSitemap: https://www.shauryaswebsites.com/sitemap.xml\n", {
         headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" }
@@ -22,6 +27,7 @@ export default {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
   <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Shaurya's Websites — build an empire, lead your soccer team to championship glory, or try something unexpected. Explore games, projects and experiments.">
   <link rel="canonical" href="https://www.shauryaswebsites.com/">
