@@ -24,15 +24,16 @@ export default {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any">
   <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="Shaurya's Websites — build an empire, lead your soccer team to championship glory, or try something unexpected. Explore games, projects and experiments.">
+  
   <link rel="canonical" href="https://www.shauryaswebsites.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shaurya's Websites">
-  <meta property="og:title" content="Shaurya's Websites — Games, Projects &amp; Experiments">
-  <meta property="og:description" content="Build an empire, lead your soccer team to championship glory, or try something unexpected. Your move...">
+  <meta property="og:title" content="Shaurya's Websites | Free Online Games &amp; Simulators">
+  <meta property="og:description" content="Play free browser games, build medieval empires, manage soccer clubs, simulate presidential elections and explore interactive puzzles. Your move...">
   <meta property="og:url" content="https://www.shauryaswebsites.com/">
   <meta name="twitter:card" content="summary">
-  <title>Shaurya's Websites — Games, Projects &amp; Experiments</title>
+  <title>Shaurya's Websites | Free Online Games &amp; Simulators</title>
+<meta name="description" content="Play free browser games, build medieval empires, manage soccer clubs, simulate presidential elections and explore interactive puzzles. Your move...">
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&display=swap');
