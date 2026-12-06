@@ -182,10 +182,10 @@ export default {
          href="https://army.shauryaswebsites.com/">
         <div class="chaos-label">✨ Chaotic Pick</div>
         <div class="icon-box">🛡️</div>
-        <h2>Army Game</h2>
+        <h2>Battleground</h2>
         <p>
-          Step into the army simulator and put
-          your strategy to the test.
+          Command armies in modern and medieval battles.
+          Your strategy, your move.
         </p>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
