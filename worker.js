@@ -17,11 +17,6 @@ export default {
         headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" }
       });
     }
-    if (url.pathname === "/sitemap.xml") {
-      return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.shauryaswebsites.com/</loc></url></urlset>', {
-        headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" }
-      });
-    }
     const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -317,6 +312,29 @@ export default {
 <script defer src="https://auth.shauryaswebsites.com/widget.js"></script>
 </body>
 </html>`;
+
+    if (url.pathname === "/sitemap.xml") {
+      // Use the same project destinations and guest-access policy as the homepage.
+      const projects = Array.from(html.matchAll(/<a class="card" data-page="([^"]+)"[^>]*href="(https:\/\/[^"]+)"/g));
+      const decisions = await Promise.all(projects.filter(([, page]) => page !== "admin").map(async ([, page, href]) => {
+        try {
+          const response = await fetch("https://auth.shauryaswebsites.com/api/page-access/" + encodeURIComponent(page), { headers: { "Accept": "application/json" } });
+          if (!response.ok) return { error: true };
+          const access = await response.json();
+          if (access.page !== page || typeof access.allowed !== "boolean") return { error: true };
+          return { href, allowed: access.allowed };
+        } catch { return { error: true }; }
+      }));
+      if (decisions.some(decision => decision.error)) {
+        return new Response("Sitemap temporarily unavailable", { status: 503, headers: { "Retry-After": "300", "Cache-Control": "no-store" } });
+      }
+      const urls = ["https://www.shauryaswebsites.com/", ...decisions.filter(decision => decision.allowed).map(decision => decision.href)];
+      const xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+        [...new Set(urls)].map(href => "<url><loc>" + href.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</loc></url>").join("") + "</urlset>";
+      return new Response(xml, {
+        headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" }
+      });
+    }
 
     return new Response(html, {
       headers: {
