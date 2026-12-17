@@ -54,6 +54,9 @@ export default {
     .card:hover { transform:translateY(-3px); background:#1d2740; border-color:#8e7bc4; }
     .card:focus-visible,.heart-trigger:focus-visible,.trapdoor:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
     .icon-box { grid-column:1; grid-row:2 / span 2; display:grid; place-items:center; width:clamp(40px,3.5vw,56px); height:clamp(40px,3.5vw,56px); border-radius:12px; background:#252e47; font-size:clamp(22px,2vw,30px); }
+    .icon-box.election-icon-box,.icon-box.election-flag-box { background:#142b56; }
+    .icon-box.election-flag-box { font-size:clamp(27px,2.4vw,36px); }
+    .icon-box .election-house-mark { display:block; width:100%; height:100%; }
     .card h2 { grid-column:2; grid-row:2; min-width:0; overflow-wrap:break-word; font-size:clamp(18px,1.4vw,22px); line-height:1.35; font-weight:650; letter-spacing:-.2px; margin:1px 0 0; }
     .card p { grid-column:2; grid-row:3; min-width:0; overflow-wrap:break-word; color:var(--muted); font-size:clamp(14px,1.05vw,16px); line-height:1.5; margin:0; }
     .arrow { grid-column:3; grid-row:2; color:#929dba; font-size:17px; }
@@ -102,7 +105,7 @@ export default {
       <a class="card" data-page="midterm" hidden
          href="https://midterm-uj.shauryaswebsites.com/">
         <div class="chaos-label">✨ Chaotic Pick</div>
-        <div class="icon-box">🗳️</div>
+        <div class="icon-box election-icon-box"><svg class="election-house-mark" viewBox="0 0 80 80" width="48" height="48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="80" height="80" rx="15" fill="#142b56"/><path d="M13 37 40 22 67 37Z" fill="#f7f8ff"/><rect x="17" y="37" width="46" height="24" fill="#f7f8ff"/><path d="M22 39v20M31 39v20M49 39v20M58 39v20" stroke="#142b56" stroke-width="4"/><path d="M11 62h58" stroke="#f7f8ff" stroke-width="5"/><path d="M40 20v-9" stroke="#f7f8ff" stroke-width="2"/><path d="M41 11h12l-3 3 3 3H41Z" fill="#d85a59"/><path d="m40 51 4.5 8.7 9.8 1.4-7.1 6.7 1.8 9.5-9-4.8-9 4.8 1.8-9.5-7.1-6.7 9.8-1.4Z" fill="#e5c37d" stroke="#f8f8ff" stroke-width="1.5"/><path d="M40 56v15l-6 3 1-7-5-4 7-1Z" fill="#cd444b"/><path d="M40 56v15l6 3-1-7 5-4-7-1Z" fill="#4384c8"/></svg></div>
         <h2>May the Best Win</h2>
         <p>
           Navigate the 2028 presidential primaries and lead your candidate to victory.
@@ -163,7 +166,7 @@ export default {
       <a class="card" data-page="road-to-270" hidden
          href="https://presidentialsim.shauryaswebsites.com/">
         <div class="chaos-label">✨ Chaotic Pick</div>
-        <div class="icon-box">🗳️</div>
+        <div class="icon-box election-flag-box">🇺🇸</div>
         <h2>Road to 270</h2>
         <p>
           Build a campaign and win the White House.
