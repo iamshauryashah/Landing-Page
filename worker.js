@@ -211,6 +211,14 @@ export default {
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
 
+      <a class="card" data-page="message-board" hidden href="https://secret.shauryaswebsites.com/">
+        <div class="chaos-label">✨ Chaotic Pick</div>
+        <div class="icon-box" aria-hidden="true">💬</div>
+        <h2>Messages</h2>
+        <p>Share messages with your circle.</p>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
       <a class="card" data-page="admin" hidden id="admin-project" href="https://auth.shauryaswebsites.com/admin">
         <div class="chaos-label">✨ Chaotic Pick</div>
         <div class="icon-box" aria-hidden="true">🎛️</div>
