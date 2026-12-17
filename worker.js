@@ -102,7 +102,7 @@ export default {
       <a class="card" data-page="midterm" hidden
          href="https://midterm-uj.shauryaswebsites.com/">
         <div class="chaos-label">✨ Chaotic Pick</div>
-        <div class="icon-box">🗳️</div>
+        <div class="icon-box">🏆</div>
         <h2>May the Best Win</h2>
         <p>
           Navigate the 2028 presidential primaries and lead your candidate to victory.
