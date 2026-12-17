@@ -78,7 +78,6 @@ export default {
     .trapdoor svg { width:46px; height:46px; }
     @media(min-width:1800px) { .projects { grid-template-columns:repeat(4,minmax(0,1fr)); } }
     @media(max-width:1000px) { .projects { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    .utility-row{display:flex;justify-content:flex-end;min-height:58px;position:relative;z-index:10}.utility-row #shaurya-utilities{position:relative;flex:none;width:102px;height:46px;overflow:visible}
     @media(max-width:620px) { .page { width:calc(100% - 32px); padding-top:24px; } .projects { grid-template-columns:1fr; } .card { min-height:170px; } footer { align-items:flex-start; flex-direction:column; } }
     @media(prefers-reduced-motion:reduce) { .card { transition:none; } .card:hover { transform:none; } }
   </style>
@@ -86,8 +85,6 @@ export default {
 
 <body>
   <main class="page">
-
-    <div class="utility-row" aria-label="Site utilities"><div id="shaurya-utilities" aria-label="Navigation and account"></div></div>
 
     <header class="hero">
       <div class="eyebrow">
