@@ -1,7 +1,10 @@
+import { pageAccess } from './page-access.js';
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const denied=await pageAccess(request,env);
+    if(denied)return denied;
     // Prefer one public homepage; effective on the apex only if Cloudflare routes it here.
     if (url.hostname === "shauryaswebsites.com") {
       url.hostname = "www.shauryaswebsites.com";
