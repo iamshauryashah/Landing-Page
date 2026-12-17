@@ -1,5 +1,11 @@
 {
   "name": "landing-page",
   "main": "worker.js",
-  "compatibility_date": "2026-11-08"
+  "compatibility_date": "2026-11-08",
+  "services": [
+    {
+      "binding": "AUTH_SERVICE",
+      "service": "user-management"
+    }
+  ]
 }
