@@ -54,9 +54,30 @@ export default {
     }
     .hero-title .brand-spark { width:.65em; height:.65em; flex:none; align-self:flex-start; margin-top:.08em; color:#ffd76a; transform:rotate(8deg); filter:drop-shadow(0 0 8px #ffd76a40); }
     @media(forced-colors:active) { .hero-title .websites { color:CanvasText; -webkit-text-fill-color:CanvasText; background:none; } .hero-title .brand-spark { color:CanvasText; } }
+    .hero { position:relative; z-index:2; }
+    .hero-top { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; }
+    .spotlight-slot { flex:0 0 auto; min-width:114px; min-height:44px; display:flex; justify-content:flex-end; }
+    .spotlight-toggle { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px 12px; border:1px solid #55516c; border-radius:12px; background:#171d30; color:#a9b2c9; font:600 13px/1.2 system-ui,sans-serif; cursor:pointer; transition:color .2s,background .2s,border-color .2s,box-shadow .2s; touch-action:manipulation; }
+    .spotlight-toggle:disabled { opacity:.45; cursor:default; }
+    .spotlight-toggle:not(:disabled):hover { border-color:#ffd76a; color:#ffd76a; }
+    .spotlight-toggle:focus-visible { outline:3px solid #ffd76a; outline-offset:3px; }
+    .spotlight-icon { width:25px; height:25px; flex:none; }
+    .spotlight-icon .rays { opacity:0; transition:opacity .2s; }
+    .spotlight-toggle[aria-pressed="true"] { position:fixed; top:14px; right:clamp(16px,2.5vw,48px); z-index:3; background:#2a2530; border-color:#ffd76a; color:#ffe29a; box-shadow:0 0 20px #ffd76a42; }
+    .spotlight-toggle[aria-pressed="true"] .rays { opacity:1; }
+    .spotlight-beam { position:fixed; inset:0; width:100%; height:100%; overflow:hidden; pointer-events:none; z-index:0; }
+    .spotlight-beam[hidden] { display:none; }
+    .projects,footer { position:relative; z-index:1; }
+    body.spotlight-on .card:not(.chaotic) { filter:brightness(.48) saturate(.65); }
+    body.spotlight-on .card:not(.chaotic):hover,body.spotlight-on .card:not(.chaotic):focus-visible { filter:none; }
+    body.spotlight-on .card.chaotic:not([hidden]) { z-index:1; border-color:#ffe39c; box-shadow:0 0 0 2px #ffd76a,0 0 34px 5px #ffd76a65,0 0 75px #facc1527; }
+    .spotlight-status { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+    @media(max-width:480px) { .spotlight-slot { min-width:44px; } .spotlight-toggle { width:44px; height:44px; padding:0; } .spotlight-toggle .spotlight-label { display:none; } }
+    @media(prefers-reduced-motion:reduce) { .spotlight-toggle,.spotlight-icon .rays { transition:none; } }
+    @media(forced-colors:active) { body.spotlight-on .card:not(.chaotic) { filter:none; } body.spotlight-on .card.chaotic:not([hidden]) { outline:3px solid Highlight; outline-offset:3px; } .spotlight-beam { display:none; } }
     .subtitle { color:var(--muted); font-size:14px; line-height:1.6; max-width:760px; margin:0; }
     .projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.5vw,24px); }
-    .card { position:relative; display:grid; grid-template-columns:clamp(40px,3.5vw,56px) minmax(0,1fr) 20px; grid-template-rows:24px auto 1fr; column-gap:clamp(12px,1.2vw,20px); row-gap:8px; align-content:start; min-height:clamp(176px,21vh,240px); padding:clamp(18px,1.8vw,30px); border:1px solid #2b344d; border-radius:13px; background:var(--card); color:var(--text); text-decoration:none; transition:transform .15s,border-color .15s,background .15s; }
+    .card { position:relative; display:grid; grid-template-columns:clamp(40px,3.5vw,56px) minmax(0,1fr) 20px; grid-template-rows:24px auto 1fr; column-gap:clamp(12px,1.2vw,20px); row-gap:8px; align-content:start; min-height:clamp(176px,21vh,240px); padding:clamp(18px,1.8vw,30px); border:1px solid #2b344d; border-radius:13px; background:var(--card); color:var(--text); text-decoration:none; transition:transform .15s,border-color .15s,background .15s,filter .25s,box-shadow .25s; }
     .card[hidden] { display:none; }
     .card:hover { transform:translateY(-3px); background:#1d2740; border-color:#8e7bc4; }
     .card:focus-visible,.heart-trigger:focus-visible,.trapdoor:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
@@ -93,9 +114,23 @@ export default {
 <body>
   <main class="page">
 
+    <svg class="spotlight-beam" id="spotlight-beam" aria-hidden="true" focusable="false" hidden>
+      <defs><linearGradient id="spotlight-gradient" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd76a" stop-opacity=".32"/><stop offset="1" stop-color="#ffd76a" stop-opacity=".08"/></linearGradient></defs>
+      <polygon id="spotlight-cone" fill="url(#spotlight-gradient)"/>
+    </svg>
+
     <header class="hero">
-      <div class="eyebrow">
-        ✦ a bit of this, and a bit of that...
+      <div class="hero-top">
+        <div class="eyebrow">✦ a bit of this, and a bit of that...</div>
+        <div class="spotlight-slot">
+          <button class="spotlight-toggle" id="spotlight-toggle" type="button" aria-pressed="false" aria-label="Spotlight the Chaotic Pick" title="Spotlight the Chaotic Pick" disabled>
+            <svg class="spotlight-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6 3h8M10 3v5M5 10l7-3 8 9-7 5-8-9z" fill="currentColor" fill-opacity=".15"/><path d="m13 21 7-5"/><path class="rays" d="m18 23 3 6m5-10 4 3m-7-1 5 7"/>
+            </svg>
+            <span class="spotlight-label">Spotlight</span>
+          </button>
+        </div>
+        <span class="spotlight-status" id="spotlight-status" role="status"></span>
       </div>
 
       <h1 class="hero-title">Shaurya's <span class="wordmark"><span class="websites">Websites</span><svg class="brand-spark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13 2C14.6 9.3 17.7 12.4 25 14C17.7 15.6 14.6 18.7 13 26C11.4 18.7 8.3 15.6 1 14C8.3 12.4 11.4 9.3 13 2Z"/><path opacity=".86" d="M26 19C26.8 22.6 28.4 24.2 32 25C28.4 25.8 26.8 27.4 26 31C25.2 27.4 23.6 25.8 20 25C23.6 24.2 25.2 22.6 26 19Z"/></svg></span></h1>
@@ -286,12 +321,102 @@ export default {
       }
     });
 
+    const spotlightToggle = document.getElementById("spotlight-toggle");
+    const spotlightBeam = document.getElementById("spotlight-beam");
+    const spotlightCone = document.getElementById("spotlight-cone");
+    const spotlightGradient = document.getElementById("spotlight-gradient");
+    const spotlightStatus = document.getElementById("spotlight-status");
+    let spotlightOn = false;
+    let beamFramePending = false;
+
+    function getChaoticPick() {
+      return document.querySelector(".card.chaotic:not([hidden])");
+    }
+
+    function drawSpotlight() {
+      beamFramePending = false;
+      const card = getChaoticPick();
+      if (!spotlightOn || !card) {
+        spotlightBeam.setAttribute("hidden", "");
+        return;
+      }
+      const lamp = spotlightToggle.querySelector(".spotlight-icon").getBoundingClientRect();
+      const target = card.getBoundingClientRect();
+      if (target.bottom < 0 || target.top > window.innerHeight) {
+        spotlightBeam.setAttribute("hidden", "");
+        return;
+      }
+      const x = lamp.left + lamp.width * .60;
+      const y = lamp.top + lamp.height * .72;
+      const tx = target.left + target.width / 2;
+      const ty = target.top + target.height / 2;
+      const length = Math.hypot(tx - x, ty - y) || 1;
+      const nx = -(ty - y) / length;
+      const ny = (tx - x) / length;
+      const radius = Math.min(target.width * .47, 250);
+      spotlightCone.setAttribute("points", [
+        [x + nx * 5, y + ny * 5],
+        [x - nx * 5, y - ny * 5],
+        [tx - nx * radius, ty - ny * radius],
+        [tx + nx * radius, ty + ny * radius]
+      ].map(point => point.join(",")).join(" "));
+      spotlightGradient.setAttribute("x1", x);
+      spotlightGradient.setAttribute("y1", y);
+      spotlightGradient.setAttribute("x2", tx);
+      spotlightGradient.setAttribute("y2", ty);
+      spotlightBeam.removeAttribute("hidden");
+    }
+
+    function scheduleSpotlightDraw() {
+      if (beamFramePending) return;
+      beamFramePending = true;
+      requestAnimationFrame(drawSpotlight);
+    }
+
+    function setSpotlight(on, moveFocus = false) {
+      const card = getChaoticPick();
+      spotlightOn = Boolean(on && card);
+      document.body.classList.toggle("spotlight-on", spotlightOn);
+      spotlightToggle.setAttribute("aria-pressed", String(spotlightOn));
+      spotlightToggle.disabled = !card;
+      spotlightToggle.title = spotlightOn ? "Turn off spotlight (Esc)" : "Spotlight the Chaotic Pick";
+      spotlightStatus.textContent = spotlightOn
+        ? "Spotlight on: " + card.querySelector("h2").textContent
+        : "Spotlight off.";
+      if (spotlightOn && moveFocus) {
+        card.focus({ preventScroll: true });
+        const bounds = card.getBoundingClientRect();
+        if (bounds.top < 64 || bounds.bottom > window.innerHeight - 20) {
+          card.scrollIntoView({ block:"center", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        }
+      } else if (!spotlightOn && moveFocus && !spotlightToggle.disabled) {
+        spotlightToggle.focus();
+      }
+      scheduleSpotlightDraw();
+    }
+
+    function syncSpotlight() {
+      spotlightToggle.disabled = !getChaoticPick();
+      if (spotlightOn && !getChaoticPick()) setSpotlight(false);
+      else if (spotlightOn) {
+        spotlightStatus.textContent = "Spotlight on: " + getChaoticPick().querySelector("h2").textContent;
+        scheduleSpotlightDraw();
+      }
+    }
+
+    spotlightToggle.addEventListener("click", () => setSpotlight(!spotlightOn, true));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && spotlightOn && !event.defaultPrevented) setSpotlight(false, true);
+    });
+    window.addEventListener("resize", scheduleSpotlightDraw, { passive:true });
+    window.addEventListener("scroll", scheduleSpotlightDraw, { passive:true });
+
     function pickChaoticCard() {
       const previous = document.querySelector(".card.chaotic");
-      if (previous && !previous.hidden) return;
+      if (previous && !previous.hidden) { syncSpotlight(); return; }
       previous?.classList.remove("chaotic");
       const cards = document.querySelectorAll(".card[data-page]:not([hidden])");
-      if (!cards.length) return;
+      if (!cards.length) { syncSpotlight(); return; }
       const chosenCard = cards[Math.floor(Math.random() * cards.length)];
       chosenCard.classList.add("chaotic");
       const weirdColors = ["#ff00ff","#39ff14","#ff4500","#9400d3","#00ffff","#ffff00","#ff1493","#7fff00","#ff69b4","#00ff7f","#ff0000","#8a2be2"];
@@ -302,6 +427,7 @@ export default {
       const luminance = linear[0]*0.2126 + linear[1]*0.7152 + linear[2]*0.0722;
       chosenCard.style.setProperty("--chaos-bg",randomColor);
       chosenCard.style.setProperty("--chaos-ink",luminance > 0.179 ? "#000000" : "#ffffff");
+      syncSpotlight();
     }
   </script>
   <script>
