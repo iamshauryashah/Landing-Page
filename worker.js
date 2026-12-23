@@ -87,6 +87,7 @@ export default {
     @media(prefers-reduced-motion:reduce) { .spotlight-head img,.spotlight-head::after { transition:none; } }
     @media(forced-colors:active) { .spotlight-toggle { border:1px solid ButtonText; } body.spotlight-on .card:not(.chaotic) { filter:none; } body.spotlight-on .card.chaotic:not([hidden]) { outline:3px solid Highlight; outline-offset:3px; } .spotlight-beam { display:none; } }
     .subtitle { color:var(--muted); font-size:14px; line-height:1.6; max-width:760px; margin:0; }
+    .site-description { margin-top:8px; }
     .projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.5vw,24px); }
     .card { position:relative; display:grid; grid-template-columns:clamp(40px,3.5vw,56px) minmax(0,1fr) 20px; grid-template-rows:24px auto 1fr; column-gap:clamp(12px,1.2vw,20px); row-gap:8px; align-content:start; min-height:clamp(176px,21vh,240px); padding:clamp(18px,1.8vw,30px); border:1px solid #2b344d; border-radius:13px; background:var(--card); color:var(--text); text-decoration:none; transition:transform .15s,border-color .15s,background .15s,filter .25s,box-shadow .25s; }
     .card[hidden] { display:none; }
@@ -117,7 +118,7 @@ export default {
     .trapdoor svg { width:46px; height:46px; }
     @media(min-width:1800px) { .projects { grid-template-columns:repeat(4,minmax(0,1fr)); } }
     @media(max-width:1000px) { .projects { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:620px) { .page { width:calc(100% - 32px); padding-top:24px; } .projects { grid-template-columns:1fr; } .card { min-height:170px; } footer { align-items:flex-start; flex-direction:column; } }
+    @media(max-width:620px) { .page { width:calc(100% - 32px); padding-top:64px; } .projects { grid-template-columns:1fr; } .card { min-height:170px; } footer { align-items:flex-start; flex-direction:column; } }
     @media(prefers-reduced-motion:reduce) { .card { transition:none; } .card:hover { transform:none; } }
   </style>
 </head>
@@ -151,6 +152,7 @@ export default {
       <p class="subtitle">
         Build an empire, lead your soccer team to championship glory, or try something unexpected. Your move...
       </p>
+      <p class="subtitle site-description">Explore free online strategy games, election simulators, soccer management games and interactive puzzles. Play directly in your browser.</p>
     </header>
 
     <section class="projects" aria-label="My projects">
@@ -172,8 +174,7 @@ export default {
         <div class="icon-box">🦎</div>
         <h2>Gerry the Salamander</h2>
         <p>
-          A gerrymandering adventure with
-          Gerry the Salamander.
+          Explore political redistricting in an interactive gerrymandering simulator.
         </p>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
@@ -222,7 +223,7 @@ export default {
         <div class="icon-box election-flag-box">🇺🇸</div>
         <h2>Road to 270</h2>
         <p>
-          Build a campaign and win the White House.
+          Play a US presidential election simulator and build your campaign to win the White House.
         </p>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
@@ -233,7 +234,7 @@ export default {
         <div class="icon-box">⚽</div>
         <h2>League Lab</h2>
         <p>
-          Twenty clubs. Four philosophies. One champion.
+          Manage a soccer club and compete for the league championship.
         </p>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
@@ -244,8 +245,7 @@ export default {
         <div class="icon-box">🛡️</div>
         <h2>Battleground</h2>
         <p>
-          Command armies in modern and medieval battles.
-          Your strategy, your move.
+          Command armies in an interactive medieval and modern military strategy simulator.
         </p>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
@@ -275,7 +275,7 @@ export default {
         <div class="chaos-label">✨ Chaotic Pick</div>
         <div class="icon-box" aria-hidden="true">⚓</div>
         <h2>Bluewater Fleet Command</h2>
-        <p>Command your fleet and outmaneuver your rival.</p>
+        <p>Command warships in a tactical naval strategy game.</p>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
 
