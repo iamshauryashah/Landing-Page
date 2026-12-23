@@ -46,7 +46,14 @@ export default {
     .page { width:min(calc(100% - clamp(32px,5vw,96px)),1800px); margin:0 auto; padding:28px 0 18px; }
     .hero { margin-bottom:24px; }
     .eyebrow { color:var(--muted); font-size:14px; font-weight:600; }
-    h1 { font-size:clamp(28px,3vw,36px); line-height:1.2; letter-spacing:-1px; margin:20px 0 8px; }
+    .hero-title { font-family:"DM Sans",system-ui,-apple-system,sans-serif; font-size:clamp(28px,4.2vw,54px); font-weight:700; line-height:1.12; letter-spacing:-.045em; margin:14px 0 10px; }
+    .hero-title .wordmark { display:inline-flex; align-items:baseline; gap:.16em; white-space:nowrap; }
+    .hero-title .websites { color:#d5c4ff; }
+    @supports (background-clip:text) or (-webkit-background-clip:text) {
+      .hero-title .websites { background:linear-gradient(110deg,#e4d9ff 5%,#c4b5fd 62%,#a5e6f5 100%); background-clip:text; -webkit-background-clip:text; color:transparent; -webkit-text-fill-color:transparent; }
+    }
+    .hero-title .brand-spark { width:.65em; height:.65em; flex:none; align-self:flex-start; margin-top:.08em; color:#ffd76a; transform:rotate(8deg); filter:drop-shadow(0 0 8px #ffd76a40); }
+    @media(forced-colors:active) { .hero-title .websites { color:CanvasText; -webkit-text-fill-color:CanvasText; background:none; } .hero-title .brand-spark { color:CanvasText; } }
     .subtitle { color:var(--muted); font-size:14px; line-height:1.6; max-width:760px; margin:0; }
     .projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.5vw,24px); }
     .card { position:relative; display:grid; grid-template-columns:clamp(40px,3.5vw,56px) minmax(0,1fr) 20px; grid-template-rows:24px auto 1fr; column-gap:clamp(12px,1.2vw,20px); row-gap:8px; align-content:start; min-height:clamp(176px,21vh,240px); padding:clamp(18px,1.8vw,30px); border:1px solid #2b344d; border-radius:13px; background:var(--card); color:var(--text); text-decoration:none; transition:transform .15s,border-color .15s,background .15s; }
@@ -91,9 +98,7 @@ export default {
         ✦ a bit of this, and a bit of that...
       </div>
 
-      <h1>
-        Shaurya's Websites ✨
-      </h1>
+      <h1 class="hero-title">Shaurya's <span class="wordmark"><span class="websites">Websites</span><svg class="brand-spark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13 2C14.6 9.3 17.7 12.4 25 14C17.7 15.6 14.6 18.7 13 26C11.4 18.7 8.3 15.6 1 14C8.3 12.4 11.4 9.3 13 2Z"/><path opacity=".86" d="M26 19C26.8 22.6 28.4 24.2 32 25C28.4 25.8 26.8 27.4 26 31C25.2 27.4 23.6 25.8 20 25C23.6 24.2 25.2 22.6 26 19Z"/></svg></span></h1>
 
       <p class="subtitle">
         Build an empire, lead your soccer team to championship glory, or try something unexpected. Your move...
