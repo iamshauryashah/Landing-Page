@@ -217,6 +217,15 @@ export default {
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
 
+      <a class="card" data-page="naval-battle" hidden
+         href="https://seas.shauryaswebsites.com/">
+        <div class="chaos-label">✨ Chaotic Pick</div>
+        <div class="icon-box" aria-hidden="true">⚓</div>
+        <h2>Bluewater Fleet Command</h2>
+        <p>Command your fleet and outmaneuver your rival.</p>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
       <a class="card" data-page="message-board" hidden href="https://secret.shauryaswebsites.com/">
         <div class="chaos-label">✨ Chaotic Pick</div>
         <div class="icon-box" aria-hidden="true">💬</div>
