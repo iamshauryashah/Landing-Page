@@ -74,6 +74,14 @@ export default {
     body.spotlight-on .card:not(.chaotic) { filter:brightness(.43) saturate(.68); }
     body.spotlight-on .card:not(.chaotic):hover,body.spotlight-on .card:not(.chaotic):focus-visible { filter:none; }
     body.spotlight-on .card.chaotic:not([hidden]) { z-index:4; border-color:#fff1c8; box-shadow:0 0 0 1px #ffe6aa,0 0 22px 3px #ffe1a56b,0 0 65px 10px #f7b95330; }
+    /* Hidden prism mode: unlocked by the hundredth lamp click. */
+    body.spotlight-prism #spotlight-gradient stop:nth-child(1) { stop-color:#d8faff; }
+    body.spotlight-prism #spotlight-gradient stop:nth-child(2) { stop-color:#50d9ff; stop-opacity:.42; }
+    body.spotlight-prism #spotlight-gradient stop:nth-child(3) { stop-color:#a78bfa; stop-opacity:.28; }
+    body.spotlight-prism #spotlight-gradient stop:nth-child(4) { stop-color:#c084fc; stop-opacity:.08; }
+    body.spotlight-prism .spotlight-toggle[aria-pressed="true"] .spotlight-head img { filter:brightness(1.25) hue-rotate(165deg) drop-shadow(0 2px 5px #58dcff88); }
+    body.spotlight-prism .spotlight-head::after { background:radial-gradient(ellipse,#effdff 0%,#b4f1ff 32%,#8b8dff 72%,#8b8dff00 100%); box-shadow:0 0 15px 4px #7bdcffcc; }
+    body.spotlight-prism.spotlight-on .card.chaotic:not([hidden]) { border-color:#cdf6ff; box-shadow:0 0 0 1px #92e7ff,0 0 24px 4px #67d9ff9c,0 0 65px 12px #a78bfa65; }
     .spotlight-status { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
     @media(max-width:480px) { .hero-top { min-height:58px; } .spotlight-slot { height:58px; flex-basis:58px; margin-right:0; } .spotlight-toggle { width:58px; height:58px; } .spotlight-head { width:38px; height:53px; } .spotlight-toggle[aria-pressed="true"] { right:16px; } }
     @media(prefers-reduced-motion:reduce) { .spotlight-head img,.spotlight-head::after { transition:none; } }
@@ -334,6 +342,7 @@ export default {
     const spotlightGradient = document.getElementById("spotlight-gradient");
     const spotlightStatus = document.getElementById("spotlight-status");
     let spotlightOn = false;
+    let spotlightClicks = 0;
     let beamFramePending = false;
 
     function getChaoticPick() {
@@ -423,7 +432,18 @@ export default {
       }
     }
 
-    spotlightToggle.addEventListener("click", () => setSpotlight(!spotlightOn, true));
+    spotlightToggle.addEventListener("click", () => {
+      if (spotlightToggle.disabled) return;
+      spotlightClicks++;
+      if (spotlightClicks === 100) {
+        document.body.classList.add("spotlight-prism");
+        // The hundredth click reveals the new color immediately, even if it would normally turn the lamp off.
+        setSpotlight(true, true);
+        spotlightStatus.textContent = "Secret prism spotlight unlocked!";
+        return;
+      }
+      setSpotlight(!spotlightOn, true);
+    });
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && spotlightOn && !event.defaultPrevented) setSpotlight(false, true);
     });
